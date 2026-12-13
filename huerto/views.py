@@ -1,7 +1,7 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import CultivoForm
 from .models import Cultivo
@@ -37,3 +37,9 @@ def crear_cultivo(request):
     else:
         form = CultivoForm()
     return render(request, "huerto/crear_cultivo.html", {"form": form})
+
+
+@login_required
+def detalle_cultivo(request, pk):
+    cultivo = get_object_or_404(Cultivo, pk=pk, usuario=request.user)
+    return render(request, "huerto/detalle_cultivo.html", {"cultivo": cultivo})
